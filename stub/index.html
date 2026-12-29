@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stub: know your pay before payday</title>
+<!-- opened as /stub? add the slash so the files beside this page are found -->
+<script>if(!/\/$|\.html$/.test(location.pathname)&&location.protocol!=='file:')location.replace(location.pathname+'/'+location.search+location.hash)</script>
+<meta name="description" content="See your take-home pay before payday. For part-time Loblaws staff in Ontario. Not an official Loblaws app.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stub">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--ink:#17191c;--grey:#63676d;--line:#e9e9e6;--soft:#f6f6f4;--go:#0d7a50;--mint:#e6f4ed;--red:#c9362c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:16px/1.5 Figtree,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+main{max-width:560px;margin:auto;padding:22px 20px 64px}
+h1,h2,p,ul{margin:0;padding:0}h2{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+section{margin-top:60px}.q{color:var(--grey)}input,button{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--go);outline-offset:3px;border-radius:8px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#bar{position:fixed;inset:0 0 auto;z-index:9;background:#fff;border-bottom:1px solid var(--line);transform:translateY(-101%);transition:transform .2s;visibility:hidden}
+#bar.on{transform:none;visibility:visible}#bar div{max-width:560px;margin:auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:baseline}#bar b{font-size:20px;font-weight:600;letter-spacing:-.02em}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;font-size:22px;font-weight:700;letter-spacing:-.03em}
+header span{font-size:14px;color:var(--grey)}
+.ask{margin-top:40px;text-align:center}@media(max-width:420px){.ask h2{font-size:24px}}
+.hrs{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px}
+.hrs button{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--soft);font-size:26px;line-height:1;transition:background .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.hrs button:hover{background:#eaeae7}
+.hrs label{cursor:text}.hrs input{display:block;width:2.4ch;border:0;border-bottom:2px solid var(--line);background:none;outline:0;text-align:center;font-size:64px;font-weight:600;letter-spacing:-.04em;line-height:1;padding:0;height:72px;border-radius:0}
+.hrs input:focus{border-color:var(--go)}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#slide{-webkit-appearance:none;appearance:none;display:block;width:100%;height:52px;margin:12px 0 4px;background:none;cursor:pointer;--p:38%}
+#slide::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--go) var(--p),var(--line) var(--p))}
+#slide::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--go) var(--p),var(--line) var(--p))}
+#slide::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-13px;border-radius:50%;background:#fff;border:1px solid #0000000f;box-shadow:0 2px 10px #0000002e;transition:transform .15s}
+#slide::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid #0000000f;box-shadow:0 2px 10px #0000002e}
+#slide:active::-webkit-slider-thumb{transform:scale(1.12)}
+.set{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:15px;font-weight:500}
+.set>*{height:44px;border-radius:22px;background:var(--soft);display:flex;align-items:center}
+.wage{padding:0 16px 0 14px;gap:6px;cursor:text}.wage input{box-sizing:content-box;width:5.35ch;font-size:16px;font-weight:600;border:1px solid #cfd2ce;border-radius:10px;outline:0;background:#fff;text-align:center;height:32px;padding:0 6px}.wage:focus-within{box-shadow:0 0 0 2px var(--go)}
+.seg{padding:4px}.seg label{position:relative;padding:0 13px;height:36px;display:grid;place-items:center;border-radius:18px;font-weight:600;color:var(--grey);cursor:pointer;transition:background .15s}
+.seg input{position:absolute;inset:-4px 0;width:100%;height:44px;margin:0;opacity:0;cursor:pointer}.seg label:has(:checked){background:#fff;color:var(--ink);box-shadow:0 1px 4px #0000001f}.seg label:has(:focus-visible){outline:3px solid var(--go)}
+.tick{padding:0 16px 0 11px;gap:9px;cursor:pointer}.tick input{-webkit-appearance:none;appearance:none;flex:none;width:24px;height:24px;margin:0;border-radius:50%;border:2px solid #a9aca9;background:#fff center/15px no-repeat;cursor:pointer}
+.tick input:checked{border-color:var(--go);background-color:var(--go);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5l3.4 3.4L14 5.8'/%3E%3C/svg%3E")}
+.err{color:#b3261e;font-weight:500;font-size:15px;text-align:center;margin-top:10px}.err:empty{display:none}
+.sum{margin-top:30px;border-top:1px solid var(--line);padding-top:20px}
+.sum>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:18px;padding:3px 0}.sum b{font-weight:600}
+.sum .net{flex-wrap:wrap;align-items:center;padding-top:8px}.net span{font-weight:600;font-size:17px;white-space:nowrap}.net b{margin-left:auto;font-size:clamp(46px,14vw,64px);letter-spacing:-.045em;line-height:1.1;white-space:nowrap}
+.sum .lost,h2 .lost{color:var(--red)}.split{font-size:15px;font-weight:600}.split span:first-child{color:var(--go)}.keep{height:14px;border-radius:7px;background:#e5483d;margin:14px 0 4px;overflow:hidden}.keep i{display:block;height:100%;background:var(--go);border-right:2px solid #fff;transition:width .12s}
+</style>
+<div id="bar" aria-hidden="true"><div><span class="q" id="barh"></span><b id="barn"></b></div></div>
+<main>
+<header><h1 class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path fill="#0d7a50" d="M7 2h14a4 4 0 0 1 4 4v5a3 3 0 0 0 0 6v9l-3.7-2.4L17.700 26 14 23.600 10.300 26 6.700 23.600 3 26v-9a3 3 0 0 0 0-6V6a4 4 0 0 1 4-4z"/><path stroke="#fff" stroke-width="2.200" stroke-linecap="round" d="M9.500 9h9M9.500 14h5.500"/></svg>Stub</h1><span>Know your pay before payday</span></header>
+<form id="form" class="ask">
+<h2><label for="hours">How many hours this week?</label></h2>
+<div class="hrs"><button type="button" data-d="-1" aria-label="Down to the next whole hour">&minus;</button><input id="hours" type="number" inputmode="decimal" min="1" max="40" step="0.01" value="16" aria-describedby="err"><button type="button" data-d="1" aria-label="Up to the next whole hour">+</button></div>
+<input id="slide" type="range" min="1" max="40" step="1" value="16" aria-label="Hours this week, slider">
+<div class="set">
+<label class="wage" for="rate">$<input id="rate" type="number" inputmode="decimal" min="10" max="60" step="0.01" value="17.95" aria-label="Hourly wage" aria-describedby="err">an hour</label>
+<div class="seg" role="radiogroup" aria-label="Year of the payday"><label><input type="radio" name="y" id="y2026" value="2026">2026</label><label><input type="radio" name="y" id="y2027" value="2027" checked>2027</label></div>
+<label class="tick" for="paid"><input id="paid" type="checkbox">Union initiation fee paid off</label>
+<label class="tick" for="kid"><input id="kid" type="checkbox">Under 18</label>
+</div>
+<p class="err" id="err" aria-live="polite"></p>
+</form>
+<div class="sum" id="sum">
+<div><span>You earn</span><b id="gross">$298.71</b></div>
+<div><span>Comes off</span><b id="off" class="lost">−$33.89</b></div>
+<div class="net"><span>You take home</span><b id="net">$264.82</b></div>
+<div class="keep" style="padding:0;display:block" aria-hidden="true"><i id="keep" style="width:88%"></i></div>
+<div class="split"><span id="kept"></span><span id="lost" class="lost"></span></div>
+</div>
+<style>
+.top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px}.top .seg{display:flex;background:var(--soft);border-radius:22px;font-size:15px}
+.read{margin-top:18px;font-size:18px}.read b{font-size:36px;font-weight:600;letter-spacing:-.035em;margin-right:4px}
+#plot{display:block;width:100%;height:236px;margin-top:8px;touch-action:pan-y;cursor:ew-resize;overflow:visible;user-select:none;-webkit-user-select:none}#plot text{font-size:13px;fill:var(--grey)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--grey);margin-top:10px}.key span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--c);margin-right:7px;vertical-align:middle}.key .dot::before{width:9px;height:9px;border-radius:50%}
+.say{margin-top:14px}
+</style>
+<style>
+.row{border-bottom:1px solid var(--line)}
+.row>button{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:8px 0;border:0;background:none;text-align:left}
+.row>button span{flex:1;font-weight:600;font-size:17px;line-height:1.3}.row small{display:block;font-weight:400;font-size:14px;color:var(--grey)}.row>button b{font-weight:600;font-size:17px;white-space:nowrap}
+.row>button::after{content:"";width:8px;height:8px;margin:0 4px 4px 0;border:solid #8b8f8b;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s;flex:none}
+.row>button[aria-expanded=true]::after{transform:rotate(225deg);margin-bottom:-4px}.off>button b,.off>button span{color:#73777c}
+.why{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .24s,visibility .24s}.why.on{grid-template-rows:1fr;visibility:visible}
+.why{margin:0 -12px}.why>div{overflow:hidden;padding:0 12px}.why>div>:last-child{margin-bottom:24px}.why p+p{margin-top:12px}.why p+.tell,.led+.tell{margin-top:16px}
+.led{background:var(--soft);border-radius:18px;padding:12px 20px;margin:16px 0;font-size:15px}
+.led div{display:flex;justify-content:space-between;gap:16px;padding:6px 12px;margin:2px -12px;border-radius:10px}.led b{flex:none;font-weight:600;white-space:nowrap}.led .t{position:relative;margin-top:14px;font-weight:600}.led .t::before{content:"";position:absolute;left:12px;right:12px;top:-7px;border-top:1px solid #dcdcd8}
+.why h3{font-size:16px;font-weight:600;margin:32px 0 8px}.led b{text-align:right}.led div{transition:background .12s}.led [data-f]:not(.now),.tell{cursor:pointer}.led .src,.led .now.src{background:#ffe9a8;color:var(--ink)}.led .sel{box-shadow:0 0 0 2px #e3c25a}.tell{background:var(--mint);color:#0b4d34;border-radius:18px;padding:14px 20px;margin:16px 0}.tell.sel{box-shadow:0 0 0 2px #e3c25a}.hint{margin-top:10px}
+.led .now{background:var(--mint);color:#0b4d34;font-weight:600}.led em{font-style:normal;font-weight:400;color:var(--grey);font-size:14px}.led .now em{color:inherit}
+.tot{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.tot b{font-size:20px;font-weight:600}.row .cut{display:block;height:5px;border-radius:3px;background:#e5483d;margin-top:7px;transition:width .15s}.row .cut[style*="width: 0"]{display:none}.also{color:var(--grey);font-size:14px}
+section h2+.list{margin-top:8px}.list+h2{margin-top:44px}
+</style>
+<section><h2 class="tot"><span>What you earn</span><b id="hin"></b></h2><div class="list" id="in"></div><h2 class="tot"><span>What comes off</span><b id="hout" class="lost"></b></h2><div class="list" id="outs"></div></section>
+<style>
+#drop{display:block;margin-top:18px;border:2px dashed #cfd2ce;border-radius:20px;padding:26px 20px;text-align:center;cursor:pointer;transition:background .15s,border-color .15s;position:relative}#drop:hover,#drop.over{border-color:var(--go);background:var(--mint)}
+#drop b{display:block;font-size:18px;font-weight:600;color:var(--go)}#file{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#drop:has(:focus-visible){outline:3px solid var(--go);outline-offset:3px}
+.learn{list-style:none;margin-top:18px;background:var(--mint);color:#0b4d34;border-radius:16px;padding:14px 18px}.learn li+li{margin-top:6px}.learn li:first-child{font-weight:600;font-size:18px}
+.bars{display:flex;gap:10px;align-items:flex-end;margin-top:26px;text-align:center;font-size:13px;color:var(--grey)}.bars button{flex:1;max-width:84px;border:0;background:none;padding:0;color:inherit}.bars b{color:var(--ink);font-weight:600;display:block}.bars i{display:block;background:var(--go);border-radius:6px 6px 0 0;margin:4px 0}.bars button:hover i{background:#0a5f3e}
+.act{display:flex;gap:10px;flex-wrap:wrap}.act button{min-height:44px;border-radius:22px;border:0;background:var(--soft);padding:0 18px;font-weight:600;font-size:15px}.act .rm{background:none;color:#b3261e}
+.bad{color:#a34700}#acc{margin-top:44px}summary{cursor:pointer;min-height:44px;color:var(--grey);font-weight:500;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}#acc p{color:var(--grey);margin-top:8px}
+</style>
+<section>
+<h2>Check it against your payslips</h2>
+<p class="q" style="margin-top:8px">In the Workday app, open a payslip and tap Get PDF, then add it here. Stub compares every line with its own math and learns from what it finds.</p>
+<label id="drop"><b id="dt">Add payslips</b><span class="q">PDF, one or many</span><input id="file" type="file" accept="application/pdf,.pdf" multiple aria-label="Add payslip PDFs"></label>
+<p class="q" style="margin-top:10px;font-size:14px">Read on this device and never uploaded. Only the pay numbers and dates are kept, in this browser. Your name, employee number and bank are not.</p>
+<p class="err" id="ferr" aria-live="polite" style="text-align:left"></p>
+<ul class="learn" id="learn" hidden aria-live="polite"></ul>
+<div class="bars" id="bars"></div>
+<div class="list" id="stubs" style="margin-top:14px"></div>
+</section>
+<section>
+<div class="top"><h2>What an hour is<br>really worth</h2><div class="seg" role="radiogroup" aria-label="Graph shows"><label><input type="radio" name="g" id="gHour" checked>Per hour</label><label><input type="radio" name="g" id="gTotal">Total</label></div></div>
+<p class="read q"><b id="rv" style="color:var(--ink)"></b><span id="rl"></span></p>
+<svg id="plot" role="img" aria-label="Take-home pay for every number of hours"></svg>
+<div class="key"><span style="--c:var(--go)">Take-home</span><span style="--c:#a9aca9">Before deductions</span><span class="dot" id="kd" style="--c:var(--ink)" hidden>Your real cheques</span></div>
+<p class="say" id="say"></p>
+</section>
+<details id="acc"><summary>How accurate is this?</summary>
+<p>The 2026 math matches three real payslips to the cent. The 2027 math uses the published 2027 rates but hasn't been checked against a real 2027 payslip yet.</p>
+<p>It's for part-timers paid by the hour, on normal weeks up to 40 hours. Holiday pay, overtime, premiums, bonuses and second jobs aren't included.</p>
+<p>Tax can be off by a few cents, or up to about $2 right where a tax starts. The union levels come from the union's August 2024 guide, which lists exactly 28 hours at both $9.67 and $11.32. Stub uses $9.67.</p></details>
+<p class="q" style="margin-top:28px;font-size:14px">Built by a coworker for Loblaws part-timers. Not an official Loblaws app.</p>
+</main>
+<script>
+{
+// CRA payroll formulas (T4127). fed/on: [income where the rate starts, rate]. capC/capE: most CPP and EI that count as credits in a year.
+const R={
+ 2026:{cpp:.0595,base:.0495,ei:.0163,fb:16452,cea:1501,ob:12989,red:300,fed:[[0,.14],[58523,.205],[117045,.26],[181440,.29]],on:[[0,.0505],[53891,.0915],[107785,.1116],[150000,.1216]],sur:[5818,7446],capC:3519.45,capE:1123.07,maxC:4230.45,ympe:74600},
+ 2027:{cpp:.0575,base:.0475,ei:.0164,fb:16879,cea:1540,ob:13261,red:306,fed:[[0,.14],[60044,.205],[120088,.26],[186157,.29]],on:[[0,.0505],[55023,.0915],[110049,.1116],[150000,.1216]],sur:[5940,7603],capC:3477,capE:1161.12,maxC:4209,ympe:76700}};
+// union dues: price per level, and the most hours in levels 1 and 2. Payslips can correct these.
+const D0=()=>({p:[8.32,9.67,11.32],cut:[12,28],seen:[0,0,0]});
+let D=D0();
+const level=(h,t=D)=>h<=t.cut[0]?0:h<=t.cut[1]?1:2;
+const r2=x=>Math.floor(x*100+.5+1e-7)/100,up=x=>Math.ceil(x*100-1e-6)/100;
+const premium=a=>a<=20000?0:a<=36000?Math.min(300,.06*(a-20000)):a<=48000?Math.min(450,300+.06*(a-36000)):a<=72000?Math.min(600,450+.25*(a-48000)):Math.min(750,600+.25*(a-72000));
+// extra tax for the part of your income above each higher bracket
+const extra=(a,B)=>B.slice(1).map(([from,rate],i)=>({from,add:rate-B[i][1],x:Math.max(0,a-from)*(rate-B[i][1])})).filter(b=>b.x>0),sum=a=>a.reduce((t,b)=>t+b.x,0);
+/* What a payslip can teach Stub about the job. Without one it's a normal part-timer.
+   vac vacation % on each cheque | pen pension before tax | ben benefits after tax | un auto/none (in the union or not) | ft full-time | ot overtime hours (null = anything past 40) */
+const O0={vac:4,pen:0,ben:0,un:'auto',ft:false,ot:null};
+// real = {w,v,bonus}: use a payslip's own pay instead of working it out
+function pay(h,rate,year,fee,t=D,real,kid=false,o=O0){
+  const y=R[year],ot=Math.min(o.ot??Math.max(0,r2(h-40)),h),reg=r2(h-ot),wr=up(reg*rate),wo=up(ot*rate*1.5);
+  const w=real?real.w:r2(wr+wo),v=real?real.v:up(w*o.vac/100),E=r2(v+(real&&real.bonus||0)),g=r2(w+E);
+  const dues=o.un==='auto'?t.p[o.ft?2:level(h,t)]:0,u=o.un==='auto'?r2(dues+1):0,pen=o.pen,ben=o.ben;
+  const cpp=kid?0:r2(Math.max(0,g-67.3)*y.cpp),ei=r2(g*y.ei),cv=Math.min(E*y.cpp,cpp),ev=r2(E*y.ei),en=.01/y.cpp,ba=y.base/y.cpp; // cpp and cv are 0 for kids, so their CPP parts drop out
+  const cap=(c,e)=>Math.min(c,y.capC)+Math.min(e,y.capE),c0=52*(cpp-cv)*ba,e0=52*(ei-ev);
+  const A0=Math.max(0,52*(w-(cpp-cv)*en-u-pen)),b0=cap(c0,e0),A1=A0+E-cv*en,b1=cap(c0+cv*ba,e0+ev);
+  const F=(a,b)=>r2(Math.max(0,.14*(a-y.fb-y.cea-b)+sum(extra(a,y.fed))));
+  const O=(a,b)=>{const t=Math.max(0,.0505*(a-y.ob-b)+sum(extra(a,y.on))),z=.2*Math.max(0,t-y.sur[0])+.36*Math.max(0,t-y.sur[1]),s=Math.max(0,Math.min(t+z,2*y.red-t-z));return{t,z,s,p:premium(a),all:r2(t+z-s+premium(a))}};
+  const f0=F(A0,b0),f1=F(A1,b1),o0=O(A0,b0),o1=O(A1,b1);
+  const fed=r2(f0/52+f1-f0),ont=r2(o0.all/52+o1.all-o0.all),init=fee&&o.un!=='none'?5:0;
+  return{h,rate,year,kid,o,y,reg,ot,wr,wo,w,v,E,g,dues,u,pen,ben,cpp,ei,cv,ev,A0,b0,f0,f1,o0,o1,fed,ont,tax:r2(fed+ont),init,net:r2(g-u-pen-ben-init-cpp-ei-fed-ont)};
+}
+const $=i=>document.getElementById(i),m=x=>(x<0?'−$':'$')+Math.abs(x).toLocaleString('en-CA',{minimumFractionDigits:2,maximumFractionDigits:2}),d=x=>'$'+Math.round(x).toLocaleString('en-CA'),pc=x=>+(x*100).toFixed(2)+'%',cut=x=>x?m(-x):m(0),p2=x=>(x*100).toFixed(2)+'%';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const led=a=>`<div class="led">${a.map(([l,v,c,k,f])=>`<div class="${c||''}"${k?` data-k="${k}"`:''}${f?` data-f="${f}"`:''}><span>${l}</span><b>${v}</b></div>`).join('')}</div>`;
+const P=s=>`<p>${s}</p>`,also=s=>`<p class="also">On your payslip: ${s}</p>`;
+let paidSoFar=0;
+
+/* each line: name, amount, one-line summary, full explanation */
+const clock=h=>{const t=Math.round(h*60),a=Math.floor(t/60),b=t%60;return b?`${a} h ${b} min`:''};
+const hrs=n=>n+(n===1?' hour':' hours');
+const IN=[
+ ['Wages',p=>p.wr,p=>`${hrs(p.reg)} at ${m(p.rate)}`,p=>P('What you earned for the time you worked.')+led([['Hours'+(clock(p.reg)?` (${clock(p.reg)})`:''),p.reg],['Hourly wage','× '+m(p.rate)],['Wages',m(p.wr),'t']])+P('Payslips count hours in decimals, so 20 minutes shows up as 0.33.')+also('Regular'),1],
+ ['Vacation pay',p=>p.v,p=>`${p.o.vac}% on top of your pay`,p=>P('Extra money instead of paid days off.')+led([[p.w===p.wr?'Wages':'All pay above',m(p.w)],['Vacation rate',`× ${p.o.vac}%`],['Vacation pay',m(p.v),'t']])+P('Ontario says you must get at least 4%, or 6% after 5 years. Yours arrives a little at a time on every cheque instead of being saved up. So when you take time off, there\'s no extra pay waiting.')],
+ ['Total pay',p=>p.g,()=>'Before anything comes off',p=>P('Everything you earned this week. It\'s not what lands in your bank yet, because some of it comes off first.')+led([...IN.slice(0,2).filter(l=>l[1](p)).map((l,i)=>[l[0],(i?'+ ':'')+m(l[1](p))]),['Total pay',m(p.g),'t']])+also('Gross Pay'),1]];
+const st=(n,t)=>`<h3>${n}. ${t}</h3>`,hint='<p class="also hint">Tap any number to light up where it came from.</p>',cents='<p class="also">Doing this by hand can land a cent or so off, because Stub keeps the extra decimals.</p>';
+// taxable pay for the week: pay minus dues, pension, CPP and EI (vacation pay and bonuses are handled on their own)
+const week=p=>r2((p.A0-p.b0)/52),spare=p=>r2(p.E-p.cv-p.ev),oneName=()=>'vacation pay';
+const base=p=>p.E?p.w===p.wr?'Wages, without '+oneName(p):'Pay, without '+oneName(p):p.w===p.wr?'Wages':'Pay this week';
+const vacStep=(p,n,a,b,out,rows)=>{if(!p.E)return'';const x=r2(b-a),N=oneName(p),C=N[0].toUpperCase()+N.slice(1);return st(n,C+' gets its own turn')
+  +P(`Payroll treats ${N} as a one-time extra, so it's added to the year once instead of × 52. First ${p.kid?'EI comes':'CPP and EI come'} off: ${m(p.E)} − ${p.kid?'':m(p.cv)+' − '}${m(p.ev)} = ${m(spare(p))}.`)
+  +led(rows||[['Year of tax without it',m(a),'','',out],[`Year of tax with ${m(spare(p))} added${a>0&&p.A0+p.E<p.y.fed[1][0]?' <em>(14% of it)</em>':''}`,m(b),'','vb'],['The difference is the tax on it',m(x),'t','vt',out+' vb']])};
+// Ontario: the same few dollars can change the tax, the discount and the premium at once
+const ontVac=p=>{const a=p.o0,b=p.o1,x=r2(b.all-a.all),D=Math.round((a.s-b.s)*100)/100,H=r2(b.p-a.p),T=Math.round((x-D-H)*100)/100;return[[p.A0+p.E<p.y.on[1][0]?`Tax at 5.05% on ${m(spare(p))}`:`Tax on ${m(spare(p))}`,'+ '+m(T),'','v1'],...(D?[[D>0?'Your discount shrinks <em>(step 2)</em>':'Your discount grows to cover it <em>(step 2)</em>',(D>0?'+ ':'− ')+m(Math.abs(D)),'','v2']]:[]),...(H?[['Health premium grows <em>(step 3)</em>','+ '+m(H),'','v3']]:[]),['Tax on '+oneName(p),m(x),'t','vt','v1 v2 v3']]};
+const more=(p,B)=>extra(p.A0,B).map((b,i)=>[`Extra ${+(b.add*100).toFixed(2)}% past ${d(b.from)} <em>(${m(p.A0)} − ${d(b.from)})</em>`,'+ '+m(b.x),'','x'+i]),moreKeys=(p,B)=>extra(p.A0,B).map((b,i)=>' x'+i).join('');
+const endStep=(p,n,a,out,total,name)=>st(n,'Back to one week')+led([['Tax for the year',m(a),'','yt',out],['÷ 52 weeks',m(r2(a/52)),'','w52','yt'],...(p.E?[['Tax on '+oneName(p),'+ '+m(r2(total-r2(a/52))),'','','vt']]:[]),[name,m(total),'t','','w52 vt']]);
+const OUT=[
+ ['CPP',p=>p.cpp,p=>p.kid?'You don\'t pay this until you\'re 18':'Your pension for later',p=>p.kid?P('Canada Pension Plan. It pays you every month once you retire, but you don\'t pay in until you\'re 18, so you keep more for now.')+P('It starts the month after your 18th birthday. Expect your cheques to get a little smaller then.'):P('Canada Pension Plan. You pay in while you work, and it pays you every month once you retire.')+led([['Total pay',m(p.g)],['First part of every week is free','− $67.30'],['What\'s left',m(Math.max(0,p.g-67.3))],['CPP rate in '+p.year,'× '+pc(p.y.cpp)],['CPP',m(p.cpp),'t']])+P('The free part is $3,500 a year split over 52 weeks. It\'s the same size every week, so it covers a bigger share of a short week.')+P('Loblaws puts in the same amount for you on top.')+(p.g*52>p.y.ympe?P(`There's a yearly limit of ${m(p.y.maxC)}. At this pay you'd reach it before the year ends. Then it drops to 4% for a bit (called CPP2) and stops, so your last cheques of the year get bigger.`):'')],
+ ['EI',p=>p.ei,()=>'Insurance if you lose your job',p=>P('Employment Insurance. If you\'re laid off and have worked enough hours, it pays you while you look for work. It also covers things like parental and sick leave.')+led([['Total pay',m(p.g)],['EI rate in '+p.year,'× '+pc(p.y.ei)],['EI',m(p.ei),'t']])+P('There\'s no free part here, so it starts from your first dollar.')],
+ ['Union dues',p=>p.u,p=>p.o.un==='none'?'Not in the union':p.o.ft?'Level 3 of 3, full-time':`Level ${level(p.h)+1} of 3, based on your hours`,p=>{if(p.o.un==='none')return P('There are no dues on your latest payslip.');const k=p.o.ft?2:level(p.h),c=D.cut,n=['Up to '+c[0]+' hours','Over '+c[0]+', up to '+c[1]+' hours','Over '+c[1]+' hours'];
+   return P('This pays the union that negotiates your wages, breaks and scheduling rules. It\'s a flat price with three levels, not a percentage.')
+   +led(n.map((t,i)=>[t+(D.seen[i]?' <em>· on your payslip</em>':''),m(D.p[i]),i===k?'now':'']))
+   +led([[p.o.ft?'Full-time level':`Your level at ${p.h} hours`,m(p.dues)],['Union assessment, same every week','+ $1.00'],['Union dues',m(p.u),'t']])
+   +P(k<2?`Going over ${c[k]} hours moves you up a level and costs ${m(D.p[k+1]-D.p[k])} more that week.`:'You\'re at the top level, so more hours won\'t raise it.')
+   +P('Dues come off before income tax is worked out, so they lower your tax a bit.')+also('Union Dues, and Union Dues Assessment')}],
+ ['Initiation fee',p=>p.init,p=>p.init?'One-time cost, $5 at a time':'All paid off',p=>P('A one-time fee for joining the union, split into $5 a week so it doesn\'t hit all at once.')+led([...(paidSoFar?[['Paid so far, from your payslips',m(paidSoFar)]]:[]),['This week',m(p.init),'t']])+P('The total isn\'t confirmed. It\'s likely $25 or $50, and your union can tell you. Once it stops showing on your payslip, tick "paid off" at the top.')+P('Unlike dues, this one doesn\'t lower your tax.')+also('Union Initiation Fees')],
+ ['Federal tax',p=>p.fed,p=>p.fed?'Income tax for Canada':'Income tax for Canada, $0 at these hours',p=>{const free=p.y.fb+p.y.cea,yr=p.A0-p.b0;
+   return P('Payroll can\'t see your whole year. So it pretends every week is like this one, works out a full year of tax, and takes one week\'s worth.')+hint
+   +st(1,'What counts this week')+P(`You aren't taxed on money that already went to ${[p.u?'union dues':'',p.pen?'your pension':'',p.kid?'':'CPP','EI'].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' and $1')}.`)
+   +led([[base(p),m(p.w),'','a'],...(p.u?[['Union dues','− '+m(p.u),'','b']]:[]),...(p.pen?[['Pension','− '+m(p.pen),'','e']]:[]),...(p.kid?[]:[['CPP on that','− '+m(r2(p.cpp-p.cv)),'','c']]),['EI on that','− '+m(r2(p.ei-p.ev)),'','d'],['Taxable this week',m(week(p)),'t','wk','a b c d e']])
+   +(!p.E?'':`<p class="also">${p.kid?'':`Your full CPP is ${m(p.cpp)}. The other ${m(p.cv)} is for ${oneName(p)}, which comes in step 3. `}${p.kid?'Your full EI is':'Same with EI:'} ${m(p.ei)}, with ${m(p.ev)} ${p.kid?'of it for '+oneName(p)+', which comes in step 3':'for '+oneName(p)}.</p>`)
+   +st(2,'Stretch it to a full year')
+   +led([['Taxable this week × 52',m(yr),'','yr','wk'],['Tax-free amount everyone gets','− '+m(free),'','fr'],['Part that gets taxed',m(Math.max(0,yr-free)),'','pt','yr fr'],['Federal tax rate','× 14%','','rt'],...more(p,p.y.fed),['Federal tax for the year',m(p.f0),'t','ft','pt rt'+moreKeys(p,p.y.fed)]])
+   +(extra(p.A0,p.y.fed).length?P(`Past ${d(p.y.fed[1][0])} a year the rate goes from 14% to 20.5%, but only on the part above that line. CPP and EI don't come off for this extra bit.`):'')
+   +P(yr>free?'Only the part above the tax-free amount is taxed, never your whole pay.':'At this pace your whole year fits inside the tax-free amount, so there\'s nothing to tax.')
+   +vacStep(p,3,p.f0,p.f1,'ft')+endStep(p,p.E?4:3,p.f0,'ft',p.fed,'Federal tax')
+   +P('One big week gets taxed as if you work like that all year. If your real year turns out smaller, you get the extra back when you file.')+cents+also('Federal Income Tax (FIT)')}],
+ ['Ontario tax',p=>p.ont,p=>p.ont?'Income tax for the province':'Income tax for the province, $0 at these hours',p=>{const o=p.o0,q=p.y.red,yr=p.A0-p.b0,A=p.A0,x=(p.kid?0:r2((p.cpp-p.cv)*.01/p.y.cpp));
+   const dn=o.t<=0?`You have no Ontario tax to discount yet.`:o.t<=q?`Your tax so far is <b>${m(o.t)}</b>. That's ${d(q)} or less, so the discount covers all of it (${m(o.t)} − ${m(o.t)} = $0.00).`:o.t<2*q?`Your tax so far is <b>${m(o.t)}</b>, so your discount is (${d(2*q)} − ${m(o.t)} = <b>${m(o.s)}</b>).`:`Your tax so far is <b>${m(o.t)}</b>. That's past ${d(2*q)}, so there's no discount.`;
+   const dk=o.t<=q?0:o.t<2*q?1:2,L1=[[`Tax up to ${d(q)}`,'covers all of it'],[`${d(q)} to ${d(2*q)}`,`${d(2*q)} − your tax`],[`Over ${d(2*q)}`,'$0']];
+   const H=[[2e4,'Up to $20,000','$0'],[25e3,'$20,000 to $25,000','6% of what\'s over $20,000'],[36e3,'$25,000 to $36,000','$300 flat'],[38500,'$36,000 to $38,500','$300 + 6% over $36,000'],[48e3,'$38,500 to $48,000','$450 flat'],[48600,'$48,000 to $48,600','$450 + 25% over $48,000'],[72e3,'$48,600 to $72,000','$600 flat'],[72600,'$72,000 to $72,600','$600 + 25% over $72,000'],[1/0,'Over $72,600','$750 flat']],hk=H.findIndex(z=>A<=z[0]);
+   const hn=hk===0?`Your yearly pace is <b>${m(A)}</b>. That's under $20,000, so you pay nothing.`:hk===1?`Your yearly pace is <b>${m(A)}</b>, so you pay (${m(A)} − $20,000) × 6% = <b>${m(o.p)}</b>.`:hk===3?`Your yearly pace is <b>${m(A)}</b>, so you pay $300 + (${m(A)} − $36,000) × 6% = <b>${m(o.p)}</b>.`:hk===5?`Your yearly pace is <b>${m(A)}</b>, so you pay $450 + (${m(A)} − $48,000) × 25% = <b>${m(o.p)}</b>.`:hk===7?`Your yearly pace is <b>${m(A)}</b>, so you pay $600 + (${m(A)} − $72,000) × 25% = <b>${m(o.p)}</b>.`:`Your yearly pace is <b>${m(A)}</b>, so you pay the flat <b>${m(o.p)}</b>.`;
+   const lv=(a,k,f)=>led(a.map((z,i)=>[z[0],z[1],i===k?'now':'','',i===k?f:'']));
+   return P('Same idea as federal tax with a lower rate, plus two extra steps: a discount for lower earners, and a health premium.')+hint
+   +st(1,'Stretch your week to a full year')
+   +led([['Taxable this week, same as federal',m(week(p)),'','wk'],['× 52 weeks',m(yr),'','yr','wk'],['Ontario\'s tax-free amount','− '+m(p.y.ob),'','fr'],['Part that gets taxed',m(Math.max(0,yr-p.y.ob)),'','pt','yr fr'],['Ontario tax rate','× 5.05%','','rt'],...more(p,p.y.on),['Ontario tax for the year, so far',m(o.t),'t','ot','pt rt'+moreKeys(p,p.y.on)]])
+   +st(2,'Take off the low-income discount')+P('The less tax you owe, the more Ontario helps. It looks at one number: your Ontario tax so far.')
+   +lv(L1,dk,'ot')+`<p class="tell" data-f="ot">${dn}</p>`
+   +st(3,'Add the health premium')+P('This one costs you. It\'s an extra amount Ontario adds to your tax to help pay for health care.')
+   +P(`It looks at your yearly pace, but a slightly bigger version: ${p.kid?'EI doesn\'t come off here.':'EI doesn\'t come off here, and only a 1% slice of your CPP does.'}`)
+   +led([[base(p),m(p.w),'','ha'],...(p.u?[['Union dues','− '+m(p.u),'','hb']]:[]),...(p.pen?[['Pension','− '+m(p.pen),'','hd']]:[]),...(p.kid?[]:[[`CPP slice <em>(${m(p.w)} − $67.30) × 1%</em>`,'− '+m(x),'','hc']]),['× 52 weeks, your yearly pace',m(A),'t','hp','ha hb hc hd']])
+   +lv(H.filter((z,i)=>i<3||i===hk).map(z=>z.slice(1)),Math.min(hk,3),'hp')+`<p class="tell" data-f="hp">${hn}</p>`
+   +st(4,'Add up the tax you owe')+P('This is a tax bill, so minus is good for you and plus isn\'t.')
+   +led([['Ontario tax so far',m(o.t),'','t1','ot'],...(o.z?[['Surtax for higher earners','+ '+m(o.z),'','t4','ot']]:[]),['Low-income discount <em>(less tax)</em>','− '+m(o.s),'','t2','ot'],['Health premium <em>(more tax)</em>','+ '+m(o.p),'','t3','hp'],['Ontario tax for the year',m(o.all),'t','oy','t1 t2 t3 t4']])
+   +vacStep(p,5,o.all,p.o1.all,'oy',ontVac(p))+endStep(p,p.E?6:5,o.all,'oy',p.ont,'Ontario tax')+cents+also('Province Income Tax (PIT) - ON')}],
+ ['Pension',p=>p.pen,()=>'Your workplace pension',p=>P('Money you put into the company or union pension, on top of CPP. It\'s yours for later.')+led([['Pension',m(p.pen),'t']])+P('It comes off before income tax, so it lowers your tax.')],
+ ['Benefits and other',p=>p.ben,()=>'Anything else on your payslip',p=>P('Things like health, dental or insurance. They come off after tax, so they don\'t change it.')+led([['Benefits and other',m(p.ben),'t']])]];
+const row=(l,id,bar='')=>`<div class="row" id="r${id}"><button type="button" aria-expanded="false" aria-controls="w${id}"><span>${l}<small id="s${id}"></small>${bar}</span><b id="a${id}"></b></button><div class="why" id="w${id}"><div id="m${id}"></div></div></div>`;
+$('in').innerHTML=IN.map((l,i)=>row(l[0],'i'+i)).join('');$('outs').innerHTML=OUT.map((l,i)=>row(l[0],'o'+i,`<i class="cut" id="c${i}"></i>`)).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('.row>button');if(!b)return;const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);$(b.getAttribute('aria-controls')).classList.toggle('on',on)});
+
+/* light up the numbers a row was worked out from: hover with a mouse, tap on a phone */
+const light=(el,keep)=>{const on=el&&!(keep&&el.classList.contains('sel'));document.querySelectorAll('.src,.sel').forEach(x=>x.classList.remove('src','sel'));if(!on)return;
+  el.classList.add('sel');for(const k of el.dataset.f.split(' '))el.closest('.why').querySelectorAll(`[data-k="${k}"]`).forEach(x=>x!==el&&x.classList.add('src'))};
+let touch=false;document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')light(e.target.closest?.('[data-f]'))});
+document.addEventListener('pointerdown',e=>{touch=e.pointerType!=='mouse'});
+document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(touch&&f)light(f,true)});
+
+/* saved state */
+const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const setHours=h=>{$('hours').value=h;$('slide').value=h};
+const getO=()=>{const l=stubs.at(-1);return l?{...O0,...jobOf(l)}:O0};
+const s0=load('paycalc1');if(s0&&R[s0.y]){setHours(Math.min(40,s0.h));$('rate').value=s0.r;$('y'+s0.y).checked=true;$('paid').checked=!s0.f;$('kid').checked=!!s0.k}
+let stubs=load('stubs1');if(!Array.isArray(stubs))stubs=[];
+
+/* payslips: compare, then learn. Each one is checked using only what earlier ones taught. */
+const LINES=[['Wages','w'],['Vacation pay','v'],['CPP','cpp'],['EI','ei'],['Union dues','u'],['Initiation fee','init'],['Pension','pen'],['Benefits and other','ben'],['Federal tax','fed'],['Ontario tax','ont'],['Take-home','net']];
+const noCpp=s=>!s.cpp&&s.g>68;
+// what a payslip says about the job: vacation %, pension, benefits, union
+const jobOf=s=>({ft:!!s.ft,vac:s.vac??4,pen:s.pen||0,ben:s.ben||0,un:s.u?'auto':'none'});
+function study(){
+  D=D0();paidSoFar=0;stubs.sort((a,b)=>a.date<b.date?-1:1);
+  for(const s of stubs){
+    s.ok=null;s.cmp=null;
+    if(R[s.date.slice(0,4)]){
+      const p=pay(s.h,s.rate,s.date.slice(0,4),s.init>0,D,s.extra.length||s.ot?{w:s.w,v:s.v,bonus:s.bonus||0}:null,noCpp(s),{...O0,...jobOf(s),ot:s.ot||null});
+      s.cmp=LINES.map(([n,k])=>[n,s[k]||0,p[k],r2(Math.abs((s[k]||0)-p[k]))]).filter(c=>c[1]||c[2]||!/Pension|Benefits/.test(c[0]));s.ok=s.cmp.every(c=>c[3]<.005);
+    }
+    const k=D.p.findIndex(x=>Math.abs(x-s.dues)<.005),e=level(s.h);
+    if(s.dues>0&&s.ft){D.p[2]=s.dues;D.seen[2]=1}
+    if(s.dues>0&&!s.ft){if(k<0){D.p[e]=s.dues;D.seen[e]=1}else{for(let i=k;i<e;i++)D.cut[i]=s.h;for(let i=e;i<k;i++)D.cut[i]=r2(s.h-.01);D.seen[k]=1}}
+    paidSoFar=s.initYtd||r2(paidSoFar+s.init);
+  }
+}
+const day=s=>new Date(s+'T12:00').toLocaleDateString('en-CA',{month:'short',day:'numeric'});
+function drawStubs(){
+  const n=stubs.length,chk=stubs.filter(s=>s.ok!==null),good=chk.filter(s=>s.ok).length,last=stubs[n-1];
+  $('learn').hidden=!n;$('dt').textContent=n?'Add more payslips':'Add payslips';
+  if(n){const off=D0(),li=[chk.length?good===chk.length?`${good} of ${chk.length} match to the cent`:`${good} of ${chk.length} match to the cent. Open the others below to see what's different.`:'Saved, but Stub only knows 2026 and 2027 rates.'];
+    li.push(`Your wage: ${m(last.rate)} an hour`);if(last.vac===0)li.push('No vacation pay on each cheque, so Stub left it out');else if(last.vac>4)li.push(`Vacation pay: ${last.vac}%`);if(last.pen||last.ben)li.push('Pension and benefits: copied from your latest payslip');
+    const seen=D.seen.filter(Boolean).length;li.push(`Union levels confirmed: ${seen} of 3`+(D.p.some((x,i)=>x!==off.p[i])||D.cut.some((x,i)=>x!==off.cut[i])?'. The levels above were updated to match yours.':''));
+    li.push(last.init>0?`Initiation fee paid so far: ${m(paidSoFar)}`:'No initiation fee on your latest payslip, so it\'s marked paid off');
+    $('learn').innerHTML=li.map(x=>`<li>${x}</li>`).join('')}
+  const show=stubs.slice(-6),mx=Math.max(1,...show.map(s=>s.net));
+  $('bars').innerHTML=n>1?show.map(s=>`<button type="button" data-go="${stubs.indexOf(s)}" aria-label="${day(s.date)}, ${m(s.net)}. Load this week">${'<b>'+d(s.net)+'</b>'}<i style="height:${Math.max(4,s.net/mx*110)}px"></i>${day(s.date)}</button>`).join(''):'';
+  $('stubs').innerHTML=stubs.map((s,i)=>row(day(s.date)+' payday','t'+i)).reverse().join('');
+  stubs.forEach((s,i)=>{$('at'+i).textContent=m(s.net);
+    $('st'+i).innerHTML=`${s.h} hours · `+(s.ok?'exact match':s.ok===null?'not checked':`<span class="bad" style="font:inherit">${m(s.cmp.at(-1)[3])} different</span>`);
+    $('mt'+i).innerHTML=(s.cmp?led([['<em>Payslip line</em>','<em>Real / Stub</em>'],...s.cmp.map(([n,a,b,x],j,all)=>[n,x<.005?m(a)+' ✓':`<span class="bad">${m(a)} / ${m(b)}</span>`,j===all.length-1?'t':''])]):P('Stub doesn\'t have the rates for this year.'))
+     +(s.extra.length?P('This cheque also has: '+s.extra.map(esc).join(', ')+'. The deductions were checked using your real total.'):'')
+     +(Math.abs(s.other)>.005?P(`There's also ${m(s.other)} in deductions Stub doesn't know.`):'')
+     +`<div class="act"><button type="button" data-go="${i}">Load this week</button><button type="button" class="rm" data-rm="${i}">Remove</button></div>`});
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]'),x=e.target.closest('[data-rm]');
+  if(g){const s=stubs[g.dataset.go],y=s.date.slice(0,4);setHours(Math.min(40,s.h));$('rate').value=s.rate;if(R[y])$('y'+y).checked=true;$('paid').checked=!(s.init>0);if(s.g>68)$('kid').checked=noCpp(s);draw();$('form').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  if(x){stubs.splice(x.dataset.rm,1);keep()}
+});
+const keep=()=>{study();save('stubs1',stubs.map(({ok,cmp,...s})=>s));drawStubs();draw()};
+
+/* read a Workday payslip from its text pieces */
+function parse(T){
+  T=T.map(t=>t.trim()).filter(t=>t&&t!=='-');
+  const num=t=>/^\(?-?\$?[\d,]*\.?\d+\)?$/.test(t)?+t.replace(/[$,()]/g,'')*(t[0]==='('?-1:1):null,isD=t=>/^\d\d\/\d\d\/\d{4}/.test(t);
+  const after=re=>{const i=T.findIndex(t=>re.test(t)),o=[];if(i<0)return[0,0];for(let j=i+1;j<T.length&&num(T[j])!==null;j++)o.push(num(T[j]));return o.length?o:[0,0]};
+  const dates=T.filter(t=>/^\d\d\/\d\d\/\d{4}$/.test(t)),cur=after(/^Current$/);
+  const a=T.indexOf('Regular Earnings'),rows=[];
+  if(dates.length<3||cur.length<3||a<0)return null;
+  for(let i=a+1,name='';i<T.length&&T[i]!=='StatutoryTaxes'&&T[i]!=='Regular Earnings';i++){
+    if(isD(T[i]))continue;const n=num(T[i]);
+    if(n===null){name=/^(Description|Dates|Hours|Rate|Amount|YTD)$/.test(T[i])?'':(rows.at(-1)?.open&&!rows.at(-1).n.length?rows.pop().name+' ':'')+T[i];if(name)rows.push({name,n:[],open:1})}
+    else if(rows.length)rows.at(-1).n.push(n)}
+  const E=rows.filter(r=>r.n.length>=2).map(r=>({name:r.name,h:r.n.length>3?r.n[0]:0,rate:r.n.length>3?r.n[1]:0,amt:r.n.at(-2)})).filter(r=>r.amt);
+  const reg=E.filter(r=>/^(Regular|Overtime|OT\b)/i.test(r.name)),plain=reg.filter(r=>/^Regular/i.test(r.name)),vac=E.filter(r=>/^Vacation/i.test(r.name)),lump=E.filter(r=>/bonus|lump|retro/i.test(r.name)),add=(x,k)=>r2(x.reduce((t,r)=>t+r[k],0));
+  if(!plain.length)return null;
+  // every line under a deductions heading, as [name, amount]
+  const list=(head,skip)=>{const i=T.findIndex((t,k)=>t===head&&T[k+1]==='Description'),o=[];if(i<0)return 0;for(let k=i+2,name='';k<T.length;k++){const n=num(T[k]);if(n===null){if(/^(Description|Amount|YTD)$/.test(T[k]))continue;if(/^(Pre Tax Deductions|Other Deductions|StatutoryTaxes|Employer Paid Benefits|Regular Earnings)$/.test(T[k]))break;name=T[k]}else if(name){o.push([name,n]);name=''}}return r2(o.filter(x=>!skip.test(x[0])).reduce((t,x)=>t+x[1],0))};
+  const iso=t=>t.slice(6)+'-'+t.slice(0,2)+'-'+t.slice(3,5),g=cur[0],net=cur.at(-1),v=add(vac,'amt'),I=after(/^Union Initiation/),dues=after(/^Union Dues$/)[0],as=after(/^Union Dues Assess/)[0];
+  const s={from:iso(dates[0]),to:iso(dates[1]),date:iso(dates[2]),h:add(reg,'h'),rate:plain.at(-1).rate,w:r2(g-v-add(lump,'amt')),v,g,bonus:add(lump,'amt'),ot:add(reg.filter(r=>!plain.includes(r)),'h'),pen:list('Pre Tax Deductions',/^Union/),ben:list('Other Deductions',/^Union/),dues,u:r2(dues+as),init:I[0],initYtd:I[1]||0,
+    cpp:after(/^Canada Pension/)[0],ei:after(/^Employment Insurance/)[0],fed:after(/^Federal Income Tax/)[0],ont:after(/^Province Income Tax/)[0],net,extra:E.filter(r=>!/^(Regular|Vacation|Overtime|OT\b)/i.test(r.name)).map(r=>r.name)};
+  // vacation pay as a steady % of pay is the part-time way; anything else is a paid day off, so it counts as normal pay
+  s.vac=[4,6,7,8,10].find(x=>Math.abs(up(s.w*x/100)-s.v)<.03)??0;if(!s.vac&&s.v){s.w=r2(s.w+s.v);s.v=0;s.extra.push('Vacation Pay')}
+  s.ft=!s.vac&&(s.h>28||vac.length>0);
+  s.other=Math.round((g-s.cpp-s.ei-s.u-s.pen-s.ben-s.init-s.fed-s.ont-net)*100)/100;
+  return s.h>0&&s.rate>0&&g>0?s:null;
+}
+const js=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{s.remove();no(Error('load'))};document.head.append(s)});
+let lib;const getLib=()=>lib??=(async()=>{await js('pdf.min.js');await js('pdf.worker.min.js');return pdfjsLib})().catch(e=>{lib=null;throw e});
+async function read(files){
+  if(!files.length)return;const bad=[];let added=0;$('ferr').textContent='';$('dt').textContent='Reading…';
+  try{const L=await getLib();
+    for(const f of files){try{
+      const doc=await L.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false,verbosity:0}).promise,T=[];
+      for(let i=1;i<=Math.min(doc.numPages,5);i++)T.push(...(await(await doc.getPage(i)).getTextContent()).items.map(x=>x.str||''));
+      const s=parse(T);doc.destroy();if(!s){bad.push(f.name);continue}
+      stubs=stubs.filter(x=>!(x.date===s.date&&x.net===s.net));stubs.push(s);added++;
+    }catch(e){bad.push(f.name)}}
+    if(added){keep();const l=stubs.at(-1);$('rate').value=l.rate;$('paid').checked=!(l.init>0);if(l.g>68)$('kid').checked=noCpp(l);draw()}
+    if(bad.length)$('ferr').textContent=`Couldn't read ${bad.join(', ')}. It needs to be the payslip PDF from Workday, not a photo.`;
+  }catch(e){$('ferr').textContent='The PDF reader didn\'t load. Check your connection and try again.'}
+  $('dt').textContent=stubs.length?'Add more payslips':'Add payslips';
+}
+$('file').addEventListener('change',async e=>{const f=[...e.target.files];e.target.value='';await read(f)});
+['dragenter','dragover','dragleave','drop'].forEach(t=>$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.toggle('over',t==='dragenter'||t==='dragover');if(t==='drop')read([...e.dataTransfer.files])}));
+
+/* graph */
+let C={k:''},now=null;const H=236,T0=14,B=26;
+function curve(rate,y,fee,kid,o){
+  const k=[rate,y,fee,kid,JSON.stringify(o),D.p,D.cut].join();if(C.k===k)return C;
+  const hs=[];for(let h=1;h<=40;h+=.25)hs.push(h);D.cut.forEach(c=>hs.push(c,r2(c+.01)));hs.sort((a,b)=>a-b);
+  const pts=hs.map(h=>{const p=pay(h,rate,y,fee,D,null,kid,o);return[h,p.net,p.g]});let start=0;
+  for(let i=100;i<=4000&&!start;i++)if(pay(i/100,rate,y,false,D,null,kid,o).tax>0)start=i/100;
+  return C={k,pts,start,best:pts.filter(p=>p[0]<=40).reduce((a,b)=>b[1]/b[0]>a[1]/a[0]?b:a)}}
+function plot(){
+  if(!now)return;const W=$('plot').clientWidth;if(!W)return;
+  const c=curve(now.rate,now.year,now.init>0,now.kid,now.o),per=$('gHour').checked,xm=40,pts=c.pts.filter(p=>p[0]<=xm),step=(v,n)=>Math.ceil(v/4/n)*n*4,top=per?step(now.g/now.h,5):step(pts.at(-1)[2],50),f=(h,x)=>per?x/h:x;
+  const G=38,X=h=>G+h/xm*(W-G),Y=v=>T0+(H-B-T0)*(1-v/top),path=j=>pts.filter(p=>f(p[0],p[2])<=top*1.001).map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(f(p[0],p[j])).toFixed(1)).join('');
+  const st=stubs.filter(s=>s.date.slice(0,4)==now.year&&s.h<=xm);$('kd').hidden=!st.length;
+  let s='';for(let i=0;i<=4;i++){const v=top*i/4;s+=`<line x1="${G}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ececea"/>`;if(i)s+=`<text x="0" y="${Y(v)+4}">$${+v.toFixed(2)}</text>`}
+  for(let h=xm/4;h<=xm;h+=xm/4)s+=`<text x="${X(h)}" y="${H-6}" text-anchor="${h?h===xm?'end':'middle':'start'}">${h?h+' h':''}</text>`;
+  s+=`<path d="${path(1)}L${W} ${Y(0)}L${X(pts.find(p=>f(p[0],p[2])<=top*1.001)[0])} ${Y(0)}Z" fill="#0d7a50" opacity=".07"/>`;
+  if(c.start>1&&c.start<xm*.95)s+=`<line x1="${X(c.start)}" x2="${X(c.start)}" y1="${Y(0)}" y2="${Y(0)-34}" stroke="#8b8f8b" stroke-dasharray="3 3"/><text x="${X(c.start)+(now.h>c.start&&X(c.start)>170?-6:6)}" y="${Y(0)-22}" text-anchor="${now.h>c.start&&X(c.start)>170?'end':'start'}">tax starts, ${c.start} h</text>`;
+  s+=`<path d="${path(2)}" fill="none" stroke="#a9aca9" stroke-width="2"/><path d="${path(1)}" fill="none" stroke="#0d7a50" stroke-width="3" stroke-linejoin="round"/>`;
+  s+=st.map(q=>`<circle cx="${X(q.h)}" cy="${Y(f(q.h,q.net))}" r="5" fill="#17191c" stroke="#fff" stroke-width="2"/>`).join('');
+  const x=X(now.h),yy=Y(f(now.h,now.net));s+=`<line x1="${x}" x2="${x}" y1="${T0}" y2="${Y(0)}" stroke="#17191c" stroke-width="1.5"/><circle cx="${x}" cy="${yy}" r="8" fill="#0d7a50" stroke="#fff" stroke-width="3"/>`;
+  $('plot').innerHTML=s;
+  $('rv').textContent=m(f(now.h,now.net));$('rl').textContent=per?` an hour, at ${now.h} hours`:` for ${now.h} hours`;
+  const more=now.h<=39?r2(pay(r2(now.h+1),now.rate,now.year,now.init>0,D,null,now.kid,now.o).net-now.net):0;
+  $('say').textContent=per?`You keep the most per hour at around ${c.best[0]} hours: ${m(c.best[1]/c.best[0])}. ${now.u?'Shorter weeks lose more of each hour to flat union costs. ':''}Longer weeks lose some to income tax, but you still take home more overall.`:more?`One more hour would add ${m(more)} to this cheque.`:'';
+}
+const scrub=e=>{const b=$('plot').getBoundingClientRect(),h=Math.min(40,Math.max(1,Math.round((e.clientX-b.left-38)/(b.width-38)*40)));setHours(h);draw()};
+$('plot').addEventListener('pointerdown',e=>{$('plot').setPointerCapture(e.pointerId);scrub(e)});
+$('plot').addEventListener('pointermove',e=>{if(e.buttons)scrub(e)});
+const ro=new ResizeObserver(plot);ro.observe($('plot'));
+
+function draw(){
+  for(const i of['hours','rate'])$(i).style.width=Math.max(2,$(i).value.length)+.35+'ch';
+  $('slide').style.setProperty('--p',`calc(17px + (100% - 34px) * ${(+$('slide').value-1)/39})`);
+  const h=$('hours').value===''?NaN:r2(+$('hours').value),rate=+$('rate').value,y=$('y2026').checked?2026:2027,fee=!$('paid').checked,kid=$('kid').checked,o=getO();
+  const bad=!(h>=1&&h<=40)?'Enter hours between 1 and 40.':!(rate>=10&&rate<=60)?'Enter a wage between $10 and $60.':'';
+  $('err').textContent=bad;if(bad)return;
+  save('paycalc1',{h,r:rate,y,f:fee,k:kid});
+  const p=now=pay(h,rate,y,fee,D,null,kid,o);
+  $('gross').textContent=m(p.g);$('off').textContent=m(r2(p.net-p.g));$('net').textContent=$('barn').textContent=m(p.net);$('barh').textContent=hrs(h);
+  $('keep').style.width=p.net/p.g*100+'%';const kp=(p.net/p.g*100).toFixed(2);$('kept').textContent=`You keep ${kp}%`;$('lost').textContent=`${(100-kp).toFixed(2)}% comes off`;$('hin').textContent=m(p.g);$('hout').textContent=m(r2(p.net-p.g));const mx=Math.max(...OUT.map(l=>l[1](p)));
+  IN.forEach((l,i)=>{const x=l[1](p);$('ri'+i).hidden=!x&&!l[4];$('ai'+i).textContent=m(x);$('si'+i).textContent=l[2](p);$('mi'+i).innerHTML=l[3](p)});
+  OUT.forEach((l,i)=>{const x=l[1](p);$('ao'+i).textContent=cut(x);$('so'+i).textContent=l[2](p)+(x?` · ${p2(x/p.g)}\u00a0of\u00a0pay`:'');$('mo'+i).innerHTML=l[3](p);$('ro'+i).classList.toggle('off',!x);$('ro'+i).hidden=!x&&(i>5||(i===3&&o.un==='none'));$('c'+i).style.width=x/mx*100+'%'});
+  if(h<6&&p.v)$('err').textContent=`Under 6 hours, payroll may also hold up to ${m(p.v*.15)} in tax.`;
+  if(p.A0>p.y.fed[3][0]-1500)$('err').textContent='This is past the highest pay Stub can work out properly, so treat it as a rough guess.';
+  $('slide').setAttribute('aria-valuetext',`${h} hours, ${m(p.net)} take-home`);plot();
+}
+$('slide').addEventListener('input',()=>{$('hours').value=+$('slide').value;draw()});
+$('hours').addEventListener('input',()=>{const v=+$('hours').value;if(v>=1&&v<=40)$('slide').value=v;draw()});
+['hours','rate'].forEach(i=>$(i).addEventListener('focus',()=>$(i).select()));
+['rate','y2026','y2027','paid','kid'].forEach(i=>{$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
+['gHour','gTotal'].forEach(i=>$(i).addEventListener('change',plot));
+$('form').addEventListener('submit',e=>e.preventDefault());
+// + and - go to the next whole hour; hold to keep going
+const nudge=b=>{const h=+$('hours').value||0,n=+b.dataset.d>0?Math.floor(h+1e-9)+1:Math.ceil(h-1e-9)-1;$('hours').value=Math.min(40,Math.max(1,n));$('hours').dispatchEvent(new Event('input',{bubbles:true}))};
+let timer=0,held=false;const stop=()=>{clearTimeout(timer);timer=0};
+document.querySelectorAll('[data-d]').forEach(b=>{
+  b.addEventListener('pointerdown',e=>{if(e.button)return;stop();held=false;const go=()=>{held=true;nudge(b);timer=setTimeout(go,110)};timer=setTimeout(go,400)});
+  ['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,stop));
+  b.addEventListener('contextmenu',e=>e.preventDefault());
+  b.addEventListener('click',e=>{if(held&&e.detail){held=false;return}nudge(b)});
+});
+addEventListener('blur',stop);
+const io=new IntersectionObserver(([e])=>$('bar').classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0));io.observe($('net'));
+study();drawStubs();draw();
+}
+</script>
+<script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
