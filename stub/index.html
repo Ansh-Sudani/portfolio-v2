@@ -73,11 +73,13 @@ h2 .lost{color:var(--red)}
 <p class="err" id="err" aria-live="polite"></p>
 </form>
 <style>
-.sum{margin-top:34px;text-align:center}.ring{position:relative;width:min(272px,78vw);margin:auto}.ring svg{display:block;width:100%}.mid{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.mid span{color:var(--grey);font-size:15px}.mid b{font-size:46px;font-weight:600;letter-spacing:-.045em;line-height:1.15}.mid em{font-style:normal;color:var(--go);font-weight:600;font-size:15px}
-.leg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:26px}.leg span{font-size:14px;color:var(--grey);display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}.leg i{width:9px;height:9px;border-radius:50%}.leg b{font-size:18px;font-weight:600}.leg .no{opacity:.45}
+.sum{margin-top:34px;text-align:center}.ring{position:relative;width:min(272px,78vw);margin:auto}.ring svg{display:block;width:100%}.ring,.leg{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.ring{cursor:pointer}.ring circle{transition:opacity .15s,stroke-width .15s}.ring.on circle{opacity:.22}.ring.on circle.hit{opacity:1;stroke-width:15}
+.mid{pointer-events:none;position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.mid span{color:var(--grey);font-size:15px}.mid b{font-size:46px;font-weight:600;letter-spacing:-.045em;line-height:1.15}.mid span i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}.mid em{font-style:normal;color:var(--go);font-weight:600;font-size:15px}.ring.on em{color:var(--ink)}.ring.on.home em{color:var(--go)}.mid small{color:var(--grey);font-size:13px;line-height:1.4;margin-top:4px}.mid small:empty{display:none}.mid small span{display:block;font-size:13px}
+.leg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:26px}.leg button{border:0;background:none;padding:6px 0;border-radius:14px;transition:background .15s}.leg button[aria-pressed=true]{background:var(--soft)}.leg b{display:block}.hint2{color:var(--grey);font-size:14px;margin-top:14px}
+.leg span{font-size:14px;color:var(--grey);display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}.leg i{width:9px;height:9px;border-radius:50%}.leg b{font-size:18px;font-weight:600}.leg .no{opacity:.45}
 </style>
-<div class="sum" id="sum"><div class="ring"><svg viewBox="0 0 120 120" id="ring" aria-hidden="true"></svg><div class="mid"><span>You take home</span><b id="net"></b><em id="kept"></em></div></div><div class="leg" id="leg"></div></div>
+<div class="sum" id="sum"><div class="ring" id="dial"><svg viewBox="0 0 120 120" id="ring" aria-hidden="true"></svg><div class="mid"><span id="what">You take home</span><b id="net"></b><em id="kept"></em><small id="made"></small></div></div><div class="leg" id="leg"></div><p class="hint2" id="hint" hidden>Touch a colour to see more</p></div>
 <style>
 .top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px}.top .seg{display:flex;background:var(--soft);border-radius:22px;font-size:15px}
 .read{margin-top:18px;font-size:18px}.read b{font-size:36px;font-weight:600;letter-spacing:-.035em;margin-right:4px}
@@ -366,6 +368,45 @@ $('plot').addEventListener('pointerdown',e=>{$('plot').setPointerCapture(e.point
 $('plot').addEventListener('pointermove',e=>{if(e.buttons)scrub(e)});
 const ro=new ResizeObserver(plot);ro.observe($('plot'));
 
+/* the ring: each slice knows its name, amount, colour and what it's made of */
+let slices=[],picked=0,backT=0;
+function ring(p){
+  const all=[['You take home',p.net,'--go',[]],['CPP and EI',p.cpp+p.ei,'--c1',[['CPP',p.cpp],['EI',p.ei]]],['Union',p.u+p.init,'--c2',[['Dues',p.u],['Initiation fee',p.init]]],['Tax',p.fed+p.ont,'--c3',[['Federal',p.fed],['Ontario',p.ont]]],['Other',p.pen+p.ben,'--c4',[['Pension',p.pen],['Benefits',p.ben]]]];
+  let at=0;slices=all.filter((x,i)=>x[1]||i<4).map(([name,x,c,made])=>{const amt=r2(x),from=at;at+=amt/p.g;return{name,amt,c,made,from,to:at,pct:(amt/p.g*100).toFixed(2)}});
+  const R0=52,C=2*Math.PI*R0;
+  $('ring').innerHTML=slices.map((q,i)=>q.amt?`<circle data-i="${i}" cx="60" cy="60" r="${R0}" fill="none" stroke="var(${q.c})" stroke-width="11" stroke-dasharray="${Math.max(.8,(q.to-q.from)*C-1.3)} ${C}" stroke-dashoffset="${-q.from*C}" transform="rotate(-90 60 60)"/>`:'').join('');
+  $('leg').innerHTML=slices.slice(1).map((q,i)=>`<button type="button" data-i="${i+1}" aria-pressed="false"${q.amt?'':' class="no"'}><span><i style="background:var(${q.c})"></i>${q.name}</span><b>${m(q.amt)}</b></button>`).join('');
+  ring.gross=p.g;pick(0,false);
+}
+// show one slice in the middle; 0 with on=false is the normal view
+function pick(i,on=true){
+  clearTimeout(backT);picked=on?i:-1;const q=slices[i];if(!q)return;
+  $('dial').classList.toggle('on',on);$('dial').classList.toggle('home',on&&!i);
+  document.querySelectorAll('#ring circle').forEach(c=>c.classList.toggle('hit',on&&+c.dataset.i===i));
+  document.querySelectorAll('#leg button').forEach(b=>b.setAttribute('aria-pressed',on&&+b.dataset.i===i));
+  $('what').innerHTML=(on&&i?`<i style="background:var(${q.c})"></i>`:'')+q.name;$('net').textContent=m(q.amt);$('kept').textContent=`${q.pct}% of ${m(ring.gross)}`;
+  $('made').innerHTML=on?q.made.filter(x=>x[1]).map(x=>`<span>${x[0]} ${m(x[1])}</span>`).join(''):'';
+}
+const home=ms=>{clearTimeout(backT);backT=setTimeout(()=>pick(0,false),ms)};
+// which slice is under this point? Thin slices get a little extra room so a thumb can hit them.
+function under(x,y){
+  const b=$('dial').getBoundingClientRect(),dx=x-b.left-b.width/2,dy=y-b.top-b.height/2,d=Math.hypot(dx,dy)/(b.width/2);if(d<.62||d>1.12)return -1;
+  const a=((Math.atan2(dx,-dy)/(2*Math.PI))+1)%1,gap=(u,v)=>{const w=Math.abs(u-v);return Math.min(w,1-w)};
+  const near=slices.map((q,i)=>({i,d:!q.amt?9:a>=q.from&&a<q.to?0:Math.min(gap(a,q.from),gap(a,q.to))})).slice(1).sort((u,v)=>u.d-v.d)[0];
+  return near&&near.d<.02?near.i:0;
+}
+const seen=()=>{if(!$('hint').hidden){$('hint').hidden=true;save('hint1',1)}};
+{ // thumb: touch to see a slice, hold then slide to go around. A quick swipe still scrolls the page.
+  const el=$('dial');let t0=0,hold=false,first=true,wait=0,at=0;const show=()=>{clearTimeout(wait);wait=0;pick(at);seen()};
+  el.addEventListener('touchstart',e=>{const t=e.touches[0],i=under(t.clientX,t.clientY);hold=i>=0&&e.touches.length===1;first=true;t0=e.timeStamp;clearTimeout(wait);if(hold){at=i;wait=setTimeout(show,70)}else pick(0,false)},{passive:true});
+  el.addEventListener('touchmove',e=>{if(!hold)return;if(first){first=false;if(e.timeStamp-t0<140||!e.cancelable){hold=false;clearTimeout(wait);pick(0,false);return}}e.preventDefault();const t=e.touches[0],i=under(t.clientX,t.clientY);if(i>=0&&i!==picked)pick(i)},{passive:false});
+  el.addEventListener('touchend',()=>{if(hold){if(wait)show();home(3000)}hold=false});el.addEventListener('touchcancel',()=>{hold=false;clearTimeout(wait);pick(0,false)});
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+  el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const i=under(e.clientX,e.clientY);if(i>=0){if(i!==picked)pick(i);seen()}else if(picked>=0)pick(0,false)});
+  el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')pick(0,false)});
+  $('leg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;seen();if(i===picked)pick(0,false);else{pick(i);home(4000)}});
+}
+
 function draw(){
   for(const i of['hours','rate'])$(i).style.width=Math.max(2,$(i).value.length)+.35+'ch';
   $('slide').style.setProperty('--p',`calc(17px + (100% - 34px) * ${(+$('slide').value-1)/39})`);
@@ -374,7 +415,7 @@ function draw(){
   $('err').textContent=bad;if(bad)return;
   save('paycalc1',{h,r:rate,y,f:fee,k:kid});
   const p=now=pay(h,rate,y,fee,D,null,kid,o);
-  $('net').textContent=$('barn').textContent=m(p.net);$('barh').textContent=hrs(h);const kp=(p.net/p.g*100).toFixed(2),G=[['CPP and EI',p.cpp+p.ei,'--c1'],['Union',p.u+p.init,'--c2'],['Tax',p.fed+p.ont,'--c3'],['Other',p.pen+p.ben,'--c4']].map(x=>[x[0],r2(x[1]),x[2]]).filter(x=>x[1]||x[0]!=='Other');{const R0=52,C=2*Math.PI*R0,parts=[[0,p.net,'--go'],...G];let at=0;$('ring').innerHTML=parts.filter(x=>x[1]>0).map(([,x,c])=>{const L=x/p.g*C,o=`<circle cx="60" cy="60" r="${R0}" fill="none" stroke="var(${c})" stroke-width="11" stroke-dasharray="${Math.max(.8,L-1.3)} ${C}" stroke-dashoffset="${-at}" transform="rotate(-90 60 60)"/>`;at+=L;return o}).join('');$('kept').textContent=`${kp}% of ${m(p.g)}`;$('leg').innerHTML=G.map(([n,x,c])=>`<div${x?'':' class="no"'}><span><i style="background:var(${c})"></i>${n}</span><b>${m(x)}</b></div>`).join('')}$('hin').textContent=m(p.g);$('hout').textContent=m(r2(p.net-p.g));const mx=Math.max(...OUT.map(l=>l[1](p)));
+  $('barn').textContent=m(p.net);$('barh').textContent=hrs(h);ring(p);$('hin').textContent=m(p.g);$('hout').textContent=m(r2(p.net-p.g));const mx=Math.max(...OUT.map(l=>l[1](p)));
   IN.forEach((l,i)=>{const x=l[1](p);$('ri'+i).hidden=!x&&!l[4];$('ai'+i).textContent=m(x);$('si'+i).textContent=l[2](p);$('mi'+i).innerHTML=l[3](p)});
   OUT.forEach((l,i)=>{const x=l[1](p);$('ao'+i).textContent=cut(x);$('so'+i).textContent=l[2](p)+(x?` · ${p2(x/p.g)}\u00a0of\u00a0pay`:'');$('mo'+i).innerHTML=l[3](p);$('ro'+i).classList.toggle('off',!x);$('ro'+i).hidden=!x&&(i>5||(i===3&&o.un==='none'));$('c'+i).style.width=x/mx*100+'%';$('c'+i).style.background=`var(--c${[1,1,2,2,3,3,4,4][i]})`});
   if(h<6&&p.v)$('err').textContent=`Under 6 hours, payroll may also hold up to ${m(p.v*.15)} in tax.`;
@@ -398,7 +439,7 @@ document.querySelectorAll('[data-d]').forEach(b=>{
 });
 addEventListener('blur',stop);
 const io=new IntersectionObserver(([e])=>$('bar').classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0));io.observe($('net'));
-study();drawStubs();draw();
+$('hint').hidden=!!load('hint1');study();drawStubs();draw();
 }
 </script>
 <script>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
