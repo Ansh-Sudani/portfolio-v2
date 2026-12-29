@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 @font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{--ink:#17191c;--grey:#63676d;--line:#e9e9e6;--soft:#f6f6f4;--go:#0d7a50;--mint:#e6f4ed;--red:#c9362c}
+:root{--ink:#17191c;--grey:#63676d;--line:#e9e9e6;--soft:#f6f6f4;--go:#0d7a50;--mint:#e6f4ed;--red:#c9362c;--c1:#2f7de1;--c2:#f0a202;--c3:#e5483d;--c4:#8b8f8b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:16px/1.5 Figtree,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
 main{max-width:560px;margin:auto;padding:22px 20px 64px}
@@ -55,10 +55,7 @@ input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit
 .set .tick{padding:0 6px 0 11px;gap:8px;font-size:14px;cursor:pointer;justify-content:flex-start;line-height:1.2}.tick input{-webkit-appearance:none;appearance:none;flex:none;width:22px;height:22px;margin:0;border-radius:50%;border:2px solid #a9aca9;background:#fff center/15px no-repeat;cursor:pointer}
 .tick input:checked{border-color:var(--go);background-color:var(--go);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5l3.4 3.4L14 5.8'/%3E%3C/svg%3E")}
 .err{color:#b3261e;font-weight:500;font-size:15px;text-align:center;margin-top:10px}.err:empty{display:none}
-.sum{margin-top:30px;border-top:1px solid var(--line);padding-top:20px}
-.sum>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:18px;padding:3px 0}.sum b{font-weight:600}
-.sum .net{flex-wrap:wrap;align-items:center;padding-top:8px}.net span{font-weight:600;font-size:17px;white-space:nowrap}.net b{margin-left:auto;font-size:clamp(46px,14vw,64px);letter-spacing:-.045em;line-height:1.1;white-space:nowrap}
-.sum .lost,h2 .lost{color:var(--red)}.split{font-size:15px;font-weight:600}.split span:first-child{color:var(--go)}.keep{height:14px;border-radius:7px;background:#e5483d;margin:14px 0 4px;overflow:hidden}.keep i{display:block;height:100%;background:var(--go);border-right:2px solid #fff;transition:width .12s}
+h2 .lost{color:var(--red)}
 </style>
 <div id="bar" aria-hidden="true"><div><span class="q" id="barh"></span><b id="barn"></b></div></div>
 <main>
@@ -75,13 +72,12 @@ input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit
 </div>
 <p class="err" id="err" aria-live="polite"></p>
 </form>
-<div class="sum" id="sum">
-<div><span>You earn</span><b id="gross">$298.71</b></div>
-<div><span>Comes off</span><b id="off" class="lost">−$33.89</b></div>
-<div class="net"><span>You take home</span><b id="net">$264.82</b></div>
-<div class="keep" style="padding:0;display:block" aria-hidden="true"><i id="keep" style="width:88%"></i></div>
-<div class="split"><span id="kept"></span><span id="lost" class="lost"></span></div>
-</div>
+<style>
+.sum{margin-top:34px;text-align:center}.ring{position:relative;width:min(272px,78vw);margin:auto}.ring svg{display:block;width:100%}.mid{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.mid span{color:var(--grey);font-size:15px}.mid b{font-size:46px;font-weight:600;letter-spacing:-.045em;line-height:1.15}.mid em{font-style:normal;color:var(--go);font-weight:600;font-size:15px}
+.leg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:26px}.leg span{font-size:14px;color:var(--grey);display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}.leg i{width:9px;height:9px;border-radius:50%}.leg b{font-size:18px;font-weight:600}.leg .no{opacity:.45}
+</style>
+<div class="sum" id="sum"><div class="ring"><svg viewBox="0 0 120 120" id="ring" aria-hidden="true"></svg><div class="mid"><span>You take home</span><b id="net"></b><em id="kept"></em></div></div><div class="leg" id="leg"></div></div>
 <style>
 .top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px}.top .seg{display:flex;background:var(--soft);border-radius:22px;font-size:15px}
 .read{margin-top:18px;font-size:18px}.read b{font-size:36px;font-weight:600;letter-spacing:-.035em;margin-right:4px}
@@ -134,7 +130,7 @@ section h2+.list{margin-top:8px}.list+h2{margin-top:44px}
 <p>The 2026 math matches three real payslips to the cent. The 2027 math uses the published 2027 rates but hasn't been checked against a real 2027 payslip yet.</p>
 <p>It's for part-timers paid by the hour, on normal weeks up to 40 hours. Holiday pay, overtime, premiums, bonuses and second jobs aren't included.</p>
 <p>Tax can be off by a few cents, or up to about $2 right where a tax starts. The union levels come from the union's August 2024 guide, which lists exactly 28 hours at both $9.67 and $11.32. Stub uses $9.67.</p></details>
-<p class="q" style="margin-top:28px;font-size:14px">Built by a coworker for Loblaws part-timers. Not an official Loblaws app.</p>
+<p class="q" style="margin-top:28px;font-size:14px">Built by a coworker for Loblaws part-timers.<br>Not an official Loblaws app.</p>
 </main>
 <script>
 {
@@ -378,10 +374,9 @@ function draw(){
   $('err').textContent=bad;if(bad)return;
   save('paycalc1',{h,r:rate,y,f:fee,k:kid});
   const p=now=pay(h,rate,y,fee,D,null,kid,o);
-  $('gross').textContent=m(p.g);$('off').textContent=m(r2(p.net-p.g));$('net').textContent=$('barn').textContent=m(p.net);$('barh').textContent=hrs(h);
-  $('keep').style.width=p.net/p.g*100+'%';const kp=(p.net/p.g*100).toFixed(2);$('kept').textContent=`You keep ${kp}%`;$('lost').textContent=`${(100-kp).toFixed(2)}% comes off`;$('hin').textContent=m(p.g);$('hout').textContent=m(r2(p.net-p.g));const mx=Math.max(...OUT.map(l=>l[1](p)));
+  $('net').textContent=$('barn').textContent=m(p.net);$('barh').textContent=hrs(h);const kp=(p.net/p.g*100).toFixed(2),G=[['CPP and EI',p.cpp+p.ei,'--c1'],['Union',p.u+p.init,'--c2'],['Tax',p.fed+p.ont,'--c3'],['Other',p.pen+p.ben,'--c4']].map(x=>[x[0],r2(x[1]),x[2]]).filter(x=>x[1]||x[0]!=='Other');{const R0=52,C=2*Math.PI*R0,parts=[[0,p.net,'--go'],...G];let at=0;$('ring').innerHTML=parts.filter(x=>x[1]>0).map(([,x,c])=>{const L=x/p.g*C,o=`<circle cx="60" cy="60" r="${R0}" fill="none" stroke="var(${c})" stroke-width="11" stroke-dasharray="${Math.max(.8,L-1.3)} ${C}" stroke-dashoffset="${-at}" transform="rotate(-90 60 60)"/>`;at+=L;return o}).join('');$('kept').textContent=`${kp}% of ${m(p.g)}`;$('leg').innerHTML=G.map(([n,x,c])=>`<div${x?'':' class="no"'}><span><i style="background:var(${c})"></i>${n}</span><b>${m(x)}</b></div>`).join('')}$('hin').textContent=m(p.g);$('hout').textContent=m(r2(p.net-p.g));const mx=Math.max(...OUT.map(l=>l[1](p)));
   IN.forEach((l,i)=>{const x=l[1](p);$('ri'+i).hidden=!x&&!l[4];$('ai'+i).textContent=m(x);$('si'+i).textContent=l[2](p);$('mi'+i).innerHTML=l[3](p)});
-  OUT.forEach((l,i)=>{const x=l[1](p);$('ao'+i).textContent=cut(x);$('so'+i).textContent=l[2](p)+(x?` · ${p2(x/p.g)}\u00a0of\u00a0pay`:'');$('mo'+i).innerHTML=l[3](p);$('ro'+i).classList.toggle('off',!x);$('ro'+i).hidden=!x&&(i>5||(i===3&&o.un==='none'));$('c'+i).style.width=x/mx*100+'%'});
+  OUT.forEach((l,i)=>{const x=l[1](p);$('ao'+i).textContent=cut(x);$('so'+i).textContent=l[2](p)+(x?` · ${p2(x/p.g)}\u00a0of\u00a0pay`:'');$('mo'+i).innerHTML=l[3](p);$('ro'+i).classList.toggle('off',!x);$('ro'+i).hidden=!x&&(i>5||(i===3&&o.un==='none'));$('c'+i).style.width=x/mx*100+'%';$('c'+i).style.background=`var(--c${[1,1,2,2,3,3,4,4][i]})`});
   if(h<6&&p.v)$('err').textContent=`Under 6 hours, payroll may also hold up to ${m(p.v*.15)} in tax.`;
   if(p.A0>p.y.fed[3][0]-1500)$('err').textContent='This is past the highest pay Stub can work out properly, so treat it as a rough guess.';
   $('slide').setAttribute('aria-valuetext',`${h} hours, ${m(p.net)} take-home`);plot();
