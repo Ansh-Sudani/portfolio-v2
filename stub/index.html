@@ -40,7 +40,8 @@ section{margin-top:60px}.q{color:var(--grey)}input,button{font:inherit;color:inh
 #bar.on{transform:none;visibility:visible}#bar div{max-width:560px;margin:auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:baseline}#bar b{font-size:20px;font-weight:600;letter-spacing:-.02em}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .logo{display:flex;align-items:center;gap:9px;font-size:22px;font-weight:700;letter-spacing:-.03em}
-#mode{flex:none;width:40px;height:40px;margin:-6px -8px -6px 0;border:0;border-radius:50%;background:none;color:var(--grey);display:grid;place-items:center;position:relative}#mode::after{content:"";position:absolute;inset:-3px}@media(hover:hover){#mode:hover{background:var(--soft)}}.dark .moon,:root:not(.dark) .sun{display:none}header>div{display:flex;align-items:center;gap:8px}header span{text-align:right;line-height:1.25;font-size:14px;color:var(--grey)}
+#mode{display:flex;align-items:center;gap:9px;margin:-8px -10px;padding:8px 10px;border:0;border-radius:12px;background:none;font:inherit;letter-spacing:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}#mode.flip svg{animation:flip .45s ease}@keyframes flip{50%{transform:rotateY(90deg) scale(1.12)}}
+header span{font-size:14px;color:var(--grey)}
 .ask{margin-top:40px;text-align:center}@media(max-width:420px){.ask h2{font-size:24px}}
 .hrs{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px}
 .hrs button{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--soft);font-size:26px;line-height:1;transition:background .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.hrs button:hover{background:var(--hover)}
@@ -65,7 +66,7 @@ h2 .lost{color:var(--red)}
 </style>
 <div id="bar" aria-hidden="true"><div><span class="q" id="barh"></span><b id="barn"></b></div></div>
 <main>
-<header><h1 class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path fill="var(--go)" d="M7 2h14a4 4 0 0 1 4 4v5a3 3 0 0 0 0 6v9l-3.7-2.4L17.700 26 14 23.600 10.300 26 6.700 23.600 3 26v-9a3 3 0 0 0 0-6V6a4 4 0 0 1 4-4z"/><path stroke="#fff" stroke-width="2.200" stroke-linecap="round" d="M9.500 9h9M9.500 14h5.500"/></svg>Stub</h1><div><span>Know your pay before payday</span><button type="button" id="mode" aria-label="Dark mode" aria-pressed="false"><svg class="moon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/></svg><svg class="sun" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button></div></header>
+<header><h1 class="logo"><button type="button" id="mode" aria-label="Stub. Tap to switch dark mode" aria-pressed="false"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path fill="var(--go)" d="M7 2h14a4 4 0 0 1 4 4v5a3 3 0 0 0 0 6v9l-3.7-2.4L17.700 26 14 23.600 10.300 26 6.700 23.600 3 26v-9a3 3 0 0 0 0-6V6a4 4 0 0 1 4-4z"/><path stroke="#fff" stroke-width="2.200" stroke-linecap="round" d="M9.500 9h9M9.500 14h5.500"/></svg>Stub</button></h1><span>Know your pay before payday</span></header>
 <form id="form" class="ask">
 <h2><label for="hours">Hours worked this week</label></h2>
 <div class="hrs"><button type="button" data-d="-1" aria-label="Down to the next whole hour">&minus;</button><input id="hours" type="number" inputmode="decimal" min="1" max="40" step="0.01" value="16" aria-describedby="err"><button type="button" data-d="1" aria-label="Up to the next whole hour">+</button></div>
@@ -446,7 +447,8 @@ document.querySelectorAll('[data-d]').forEach(b=>{
 addEventListener('blur',stop);
 const io=new IntersectionObserver(([e])=>$('bar').classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0));io.observe($('net'));
 $('hint').hidden=!!load('hint1');const look=()=>{const on=document.documentElement.classList.contains('dark');$('mode').setAttribute('aria-pressed',on);document.querySelector('meta[name=theme-color]')?.setAttribute('content',on?'#0f1211':'#ffffff')};
-$('mode').addEventListener('click',()=>{const on=document.documentElement.classList.toggle('dark');try{localStorage.setItem('theme1',on?'dark':'light')}catch(e){}look()});look();
+$('mode').addEventListener('animationend',()=>$('mode').classList.remove('flip'));
+$('mode').addEventListener('click',()=>{$('mode').classList.remove('flip');void $('mode').offsetWidth;$('mode').classList.add('flip');const on=document.documentElement.classList.toggle('dark');try{localStorage.setItem('theme1',on?'dark':'light')}catch(e){}look()});look();
 study();drawStubs();draw();
 }
 </script>
